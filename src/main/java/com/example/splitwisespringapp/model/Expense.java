@@ -18,8 +18,8 @@ public class Expense {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
-    private double totalAmount;
     private String description;
+    private double totalAmount;
 
     @ManyToOne
     @JoinColumn(name = "paid_by")
@@ -32,4 +32,9 @@ public class Expense {
     @OneToMany(mappedBy = "expense", cascade = CascadeType.ALL)
     private Set<Split> splits = new HashSet<>();
 
+    public void addSplit(Split split)
+    {
+        splits.add(split);
+        split.setExpense(this);
+    }
 }

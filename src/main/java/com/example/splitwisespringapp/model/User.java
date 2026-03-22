@@ -10,12 +10,14 @@ import lombok.Setter;
 @NoArgsConstructor
 @Entity
 @Table(name = "users")
-public class User {
+public class User
+{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
     private String name;
+
     private String email;
 
     public User(String name, String email)
@@ -24,3 +26,4 @@ public class User {
         this.email = email;
     }
 }
+

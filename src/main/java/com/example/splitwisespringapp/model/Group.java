@@ -13,8 +13,9 @@ import java.util.Set;
 @Setter
 @NoArgsConstructor
 @Entity
-@Table(name = "groups")
-public class Group {
+@Table(name = "groups_table")
+public class Group
+{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
@@ -24,13 +25,7 @@ public class Group {
 
     @ManyToMany
     @JoinTable(name = "group_users", joinColumns = @JoinColumn(name = "group_id"), inverseJoinColumns = @JoinColumn(name = "user_id"))
-    Set<User> users = new HashSet<>();
-
-    public Group(String name, String description)
-    {
-        this.name = name;
-        this.description = description;
-    }
+    private Set<User> users = new HashSet<>();
 
     public void addUser(User user)
     {

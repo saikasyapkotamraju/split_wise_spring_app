@@ -10,7 +10,8 @@ import lombok.Setter;
 @NoArgsConstructor
 @Entity
 @Table(name = "splits")
-public class Split {
+public class Split
+{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
